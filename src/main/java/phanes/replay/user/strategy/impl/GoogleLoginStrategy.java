@@ -6,10 +6,12 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.util.UriComponentsBuilder;
 import phanes.replay.config.properties.GoogleProperties;
+import phanes.replay.user.client.GooglePeopleClient;
 import phanes.replay.user.client.GoogleProfileClient;
 import phanes.replay.user.client.GoogleTokenClient;
 import phanes.replay.user.domain.enums.SocialType;
 import phanes.replay.user.dto.oauth.SocialProfile;
+import phanes.replay.user.dto.oauth.google.GooglePeopleResponse;
 import phanes.replay.user.dto.oauth.google.GoogleProfileResponse;
 import phanes.replay.user.dto.oauth.google.GoogleTokenResponse;
 import phanes.replay.user.strategy.SocialLoginStrategy;
@@ -18,8 +20,9 @@ import phanes.replay.user.strategy.SocialLoginStrategy;
 @RequiredArgsConstructor
 public class GoogleLoginStrategy implements SocialLoginStrategy {
 
-    private final GoogleTokenClient googleTokenClient;
     private final GoogleProfileClient googleProfileClient;
+    private final GooglePeopleClient googlePeopleClient;
+    private final GoogleTokenClient googleTokenClient;
     private final GoogleProperties properties;
 
     @Override
@@ -29,7 +32,7 @@ public class GoogleLoginStrategy implements SocialLoginStrategy {
                 .queryParam("response_type", "code")
                 .queryParam("client_id", properties.getClientId())
                 .queryParam("redirect_uri", properties.getRedirectUri())
-                .queryParam("scope", "email profile")
+                .queryParam("scope", "email profile https://www.googleapis.com/auth/user.gender.read")
                 .queryParam("access_type", "offline")
                 .queryParam("prompt", "consent")
                 .queryParam("state", state)
@@ -53,10 +56,12 @@ public class GoogleLoginStrategy implements SocialLoginStrategy {
 
         GoogleTokenResponse tokenResponse = googleTokenClient.getToken(formData);
         GoogleProfileResponse profile = googleProfileClient.getProfile("Bearer " + tokenResponse.getAccessToken());
+        GooglePeopleResponse peopleResponse = googlePeopleClient.getPeopleInfo("Bearer " + tokenResponse.getAccessToken(), "genders");
         return SocialProfile.builder()
                 .socialId(profile.getId())
                 .profileImage(profile.getPicture())
                 .socialType(SocialType.GOOGLE)
+                .gender(peopleResponse.getGenders().getFirst().getValue())
                 .email(profile.getEmail())
                 .build();
     }
