@@ -77,7 +77,7 @@ public class UserService {
     public void updateUserWithImage(Long userId, MultipartFile image, String nickname, String comment, Boolean emailMark, Boolean genderMark) {
         User user = userQueryService.findById(userId);
         if(user.getProfileImage() != null && user.getProfileImage().startsWith(s3Properties.getEndpoint())) {
-            String key = user.getProfileImage().substring(s3Properties.getEndpoint().length());
+            String key = user.getProfileImage().substring(String.format("%s/%s/", s3Properties.getEndpoint(), s3Properties.getBucket()).length());
             s3Service.deleteImage(key);
         }
         String imageUrl = s3Service.uploadImage("user/" + UUID.randomUUID() + ".png", image);
