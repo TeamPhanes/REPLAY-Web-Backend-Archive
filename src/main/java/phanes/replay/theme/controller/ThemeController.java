@@ -31,7 +31,7 @@ public class ThemeController {
     }
 
     @GetMapping("/search")
-    public List<ThemeSearchRs> getThemeSearchList(@RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam(required = false) Integer limit, @RequestParam(required = false) Integer offset) {
+    public List<ThemeSearchRs> getThemeSearchList(@RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam Integer limit, @RequestParam Integer offset) {
         return themeService.findAllByKeywordAndCityAndState(keyword, city, state, limit, offset);
     }
 
