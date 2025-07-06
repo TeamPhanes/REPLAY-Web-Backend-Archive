@@ -11,24 +11,24 @@ import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/gathering/member")
+@RequestMapping("/gathering")
 public class GatheringMemberController {
 
     private final GatheringMemberService gatheringMemberService;
 
-    @GetMapping("/{gatheringId}")
+    @GetMapping("/{gatheringId}/member")
     public List<GatheringMemberRs> getMemberList(@PathVariable Long gatheringId) {
         return gatheringMemberService.findAllByGatheringId(gatheringId);
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @PostMapping("/{gatheringId}")
+    @PostMapping("/{gatheringId}/member")
     public void addMember(@AuthenticationPrincipal Long userId, @PathVariable Long gatheringId) {
         gatheringMemberService.saveMember(userId, gatheringId);
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @DeleteMapping("/{gatheringId}")
+    @DeleteMapping("/{gatheringId}/member")
     public void deleteMember(@AuthenticationPrincipal Long userId, @PathVariable Long gatheringId) {
         gatheringMemberService.deleteMember(userId, gatheringId);
     }
