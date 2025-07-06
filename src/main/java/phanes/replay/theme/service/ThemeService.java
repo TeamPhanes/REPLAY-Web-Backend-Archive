@@ -43,8 +43,8 @@ public class ThemeService {
         return themeMapper.toThemeDetailRs(themeContentQueryService.findByThemeId(themeId));
     }
 
-    public List<ThemeSearchRs> findAllByKeywordAndCityAndState(String keyword, String city, String state) {
-        return themeQueryMapper.findAllByKeywordAndCityAndState(keyword, city, state)
+    public List<ThemeSearchRs> findAllByKeywordAndCityAndState(String keyword, String city, String state, Integer limit, Integer offset) {
+        return themeQueryMapper.findAllByKeywordAndCityAndState(keyword, city, state, limit, offset)
                 .stream()
                 .map(themeMapper::toThemeSearchRs)
                 .toList();

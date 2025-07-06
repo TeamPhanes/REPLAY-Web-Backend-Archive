@@ -66,5 +66,7 @@
             <if test="state != null">AND city = #{state}</if>
             <if test="keyword != null">AND t.name LIKE CONCAT('%', #{keyword}, '%')</if>
         </where>
+        LIMIT #{limit}
+        OFFSET #{offset}
     </select>
 </mapper>
