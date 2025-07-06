@@ -1,11 +1,11 @@
 CREATE TABLE IF NOT EXISTS users
 (
     id              BIGSERIAL PRIMARY KEY,
+    nickname        VARCHAR(32) UNIQUE,
     email           VARCHAR(50),
     gender          VARCHAR(2),
-    nickname        VARCHAR(32) UNIQUE,
-    profile_comment VARCHAR(255),
     profile_image   VARCHAR(200),
+    profile_comment VARCHAR(255),
     social_id       VARCHAR(100),
     social_type     VARCHAR(10),
     email_mark      BOOLEAN,
@@ -19,10 +19,10 @@ CREATE TABLE IF NOT EXISTS theme
     id       BIGSERIAL PRIMARY KEY,
     name     VARCHAR(20),
     image    VARCHAR(200),
-    city     VARCHAR(10),
     state    VARCHAR(10),
-    spot     VARCHAR(20),
+    city     VARCHAR(10),
     cafe     VARCHAR(20),
+    spot     VARCHAR(20),
     address  VARCHAR(100),
     playtime INT,
     level    VARCHAR(10)
@@ -49,14 +49,14 @@ CREATE TABLE IF NOT EXISTS theme_content
 CREATE TABLE IF NOT EXISTS review
 (
     id               BIGSERIAL PRIMARY KEY,
-    content          VARCHAR(255),
-    image            VARCHAR(255),
-    hint             INT,
-    score            double precision,
-    success          BOOLEAN,
     theme_id         BIGINT REFERENCES theme (id),
     user_id          BIGINT REFERENCES users (id),
+    content          VARCHAR(255),
+    image            VARCHAR(255),
+    score            double precision,
     number_of_player INT,
+    hint             INT,
+    success          BOOLEAN,
     level_review     VARCHAR(6),
     story_review     VARCHAR(6),
     theme_review     VARCHAR(6),
@@ -92,20 +92,20 @@ CREATE TABLE IF NOT EXISTS theme_visit
 CREATE TABLE IF NOT EXISTS genre
 (
     id       BIGSERIAL PRIMARY KEY,
-    name     VARCHAR(8),
-    theme_id BIGINT REFERENCES theme (id)
+    theme_id BIGINT REFERENCES theme (id),
+    name     VARCHAR(8)
 );
 
 CREATE TABLE IF NOT EXISTS gathering
 (
     id                 BIGSERIAL PRIMARY KEY,
-    name               VARCHAR(20) NOT NULL,
     theme_id           BIGINT REFERENCES theme (id),
+    name               VARCHAR(20) NOT NULL,
     capacity           INT         NOT NULL,
     date_time          TIMESTAMP   NOT NULL,
+    image              VARCHAR(200),
     registration_start TIMESTAMP   NOT NULL,
     registration_end   TIMESTAMP   NOT NULL,
-    image              VARCHAR(200),
     created_at         TIMESTAMP,
     updated_at         TIMESTAMP
 );
@@ -113,17 +113,17 @@ CREATE TABLE IF NOT EXISTS gathering
 CREATE TABLE IF NOT EXISTS gathering_member
 (
     id           BIGSERIAL PRIMARY KEY,
-    role         VARCHAR(10),
     gathering_id BIGINT REFERENCES gathering (id),
     user_id      BIGINT REFERENCES users (id),
+    role         VARCHAR(10),
     CONSTRAINT uq_gathering_member UNIQUE (gathering_id, user_id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_content
 (
     id            BIGSERIAL PRIMARY KEY,
-    content       VARCHAR(255) DEFAULT '모임 소개글입니다',
     gathering_id  BIGINT REFERENCES gathering (id),
+    content       VARCHAR(255) DEFAULT '모임 소개글입니다',
     price         BIGINT,
     is_individual BOOLEAN,
     image         VARCHAR(200)
@@ -132,10 +132,10 @@ CREATE TABLE IF NOT EXISTS gathering_content
 CREATE TABLE IF NOT EXISTS gathering_comment
 (
     id           BIGSERIAL PRIMARY KEY,
-    content      VARCHAR(255),
     gathering_id BIGINT REFERENCES gathering (id),
-    parent_id    BIGINT,
     user_id      BIGINT REFERENCES users (id),
+    content      VARCHAR(255),
+    parent_id    BIGINT,
     created_at   TIMESTAMP,
     updated_at   TIMESTAMP
 );
