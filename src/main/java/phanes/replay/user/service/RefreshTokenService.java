@@ -3,6 +3,7 @@ package phanes.replay.user.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import phanes.replay.config.properties.JwtProperties;
 import phanes.replay.exception.TokenExpireException;
 import phanes.replay.exception.UnAuthenticateException;
@@ -24,6 +25,7 @@ public class RefreshTokenService {
     private final JwtProperties jwtProperties;
     private final JwtProvider jwtProvider;
 
+    @Transactional
     public String createRefreshToken(Long userId) {
         String token = UUID.randomUUID().toString();
         Instant expireTime = Instant.now().plusMillis(jwtProperties.getRefreshToken().getExpireTime().toMillis());
@@ -37,6 +39,7 @@ public class RefreshTokenService {
         return token;
     }
 
+    @Transactional
     public String getAccessTokenIfRefreshTokenIsValid(String refreshToken) {
         RefreshToken existedToken = refreshTokenRepository.findByToken(refreshToken).orElseThrow(() -> new UnAuthenticateException("Invalid refresh token"));
         if (existedToken.getExpireDate().compareTo(Instant.now()) < 0) {
@@ -48,6 +51,7 @@ public class RefreshTokenService {
         return accessToken;
     }
 
+    @Transactional
     public void logout(String accessToken) {
         Long userId = redisTemplate.opsForValue().get(accessToken);
         RefreshToken refreshToken = refreshTokenRepository.findByUserId(userId).orElseThrow(() -> new IllegalStateException("Invalid refresh token"));

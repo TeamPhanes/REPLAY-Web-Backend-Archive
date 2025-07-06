@@ -3,6 +3,7 @@ package phanes.replay.comment.service;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import phanes.replay.comment.dto.mapper.CommentMapper;
 import phanes.replay.comment.dto.request.CommentCreateRq;
 import phanes.replay.comment.dto.response.CommentRs;
@@ -48,6 +49,7 @@ public class CommentService {
         return rootComment;
     }
 
+    @Transactional
     public void createComment(Long userId, Long gatheringId, CommentCreateRq commentCreateRq) {
         User user = userQueryService.findById(userId);
         Gathering gathering = gatheringQueryService.findById(gatheringId);
@@ -60,12 +62,14 @@ public class CommentService {
         gatheringCommentQueryService.save(gatheringComment);
     }
 
+    @Transactional
     public void updateComment(Long userId, Long commentId, Long gatheringId, String content) {
         GatheringComment comment = gatheringCommentQueryService.findByIdAndGatheringIdAndUserId(commentId, gatheringId, userId);
         comment.updateComment(content);
         gatheringCommentQueryService.save(comment);
     }
 
+    @Transactional
     public void deleteComment(Long userId, Long commentId, Long gatheringId) {
         GatheringComment comment = gatheringCommentQueryService.findByIdAndGatheringIdAndUserId(commentId, gatheringId, userId);
         gatheringCommentQueryService.delete(comment);

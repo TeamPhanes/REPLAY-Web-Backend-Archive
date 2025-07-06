@@ -2,6 +2,7 @@ package phanes.replay.theme.service;
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import phanes.replay.common.dto.mapper.PageMapper;
 import phanes.replay.common.dto.response.Page;
 import phanes.replay.theme.domain.Theme;
@@ -50,6 +51,7 @@ public class ThemeService {
                 .toList();
     }
 
+    @Transactional
     public void likeTheme(Long userId, Long themeId) {
         User user = userQueryService.findById(userId);
         Theme theme = themeQueryService.findById(themeId);
@@ -57,6 +59,7 @@ public class ThemeService {
         themeLikeQueryService.save(themeLike);
     }
 
+    @Transactional
     public void visitTheme(Long userId, Long themeId) {
         User user = userQueryService.findById(userId);
         Theme theme = themeQueryService.findById(themeId);
@@ -64,11 +67,13 @@ public class ThemeService {
         themeVisitQueryService.save(themeVisit);
     }
 
+    @Transactional
     public void unlikeTheme(Long userId, Long themeId) {
         ThemeLike themeLike = themeLikeQueryService.findByUserIdAndThemeId(userId, themeId);
         themeLikeQueryService.delete(themeLike);
     }
 
+    @Transactional
     public void deleteVisitTheme(Long userId, Long themeId) {
         ThemeVisit themeVisit = themeVisitQueryService.findByUserIdAndThemeId(userId, themeId);
         themeVisitQueryService.delete(themeVisit);

@@ -5,6 +5,7 @@ import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import phanes.replay.security.JwtProvider;
 import phanes.replay.user.domain.User;
 import phanes.replay.user.domain.enums.SocialType;
@@ -40,6 +41,7 @@ public class OAuth2Service {
         return strategy.getSocialUrl(state);
     }
 
+    @Transactional
     public SecurityToken login(String code, String state, SocialType socialType) {
         SocialLoginStrategy strategy = strategyMap.get(socialType);
         SocialProfile profile = strategy.getProfile(code, state);

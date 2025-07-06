@@ -104,6 +104,7 @@ public class GatheringService {
         gatheringMemberQueryService.save(gatheringMember);
     }
 
+    @Transactional
     public void updateGathering(Long userId, Long gatheringId, GatheringUpdateRq gatheringUpdateRq) {
         GatheringMember hostGathering = gatheringMemberQueryService.findHostByUserIdAndGatheringId(userId, gatheringId);
         Gathering gathering = hostGathering.getGathering();
@@ -114,11 +115,18 @@ public class GatheringService {
         gatheringContentQueryService.save(gatheringContent);
     }
 
+    @Transactional
     public void likeGathering(Long userId, Long gatheringId) {
         User user = userQueryService.findById(userId);
         Gathering gathering = gatheringQueryService.findById(gatheringId);
         GatheringLike gatheringLike = GatheringLike.builder().user(user).gathering(gathering).build();
         gatheringLikeQueryService.save(gatheringLike);
+    }
+
+    @Transactional
+    public void unlikeGathering(Long userId, Long gatheringId) {
+        GatheringLike gatheringLike = gatheringLikeQueryService.findByUserIdAndGatheringId(userId, gatheringId);
+        gatheringLikeQueryService.delete(gatheringLike);
     }
 
     @Transactional
@@ -141,10 +149,5 @@ public class GatheringService {
     private GatheringMember findHost(List<GatheringMember> gatheringMemberList) {
         return gatheringMemberList.stream().filter(gm -> gm.getRole().equals(Role.HOST)).findFirst()
                 .orElseThrow(() -> new HostNotFoundException("Host not found", Map.of("memberIdList", gatheringMemberList.stream().map(GatheringMember::getId).toList())));
-    }
-
-    public void unlikeGathering(Long userId, Long gatheringId) {
-        GatheringLike gatheringLike = gatheringLikeQueryService.findByUserIdAndGatheringId(userId, gatheringId);
-        gatheringLikeQueryService.delete(gatheringLike);
     }
 }
