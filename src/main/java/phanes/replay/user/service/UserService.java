@@ -7,6 +7,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 import phanes.replay.common.dto.mapper.PageMapper;
 import phanes.replay.common.dto.response.Page;
+import phanes.replay.config.properties.S3Properties;
 import phanes.replay.gathering.domain.GatheringComment;
 import phanes.replay.gathering.domain.GatheringMember;
 import phanes.replay.gathering.domain.enums.Role;
@@ -48,6 +49,7 @@ public class UserService {
     private final UserThemeQueryMapper userThemeQueryMapper;
     private final ReviewQueryService reviewQueryService;
     private final UserQueryService userQueryService;
+    private final S3Properties s3Properties;
     private final UserMapper userMapper;
     private final S3Service s3Service;
 
@@ -72,10 +74,22 @@ public class UserService {
     }
 
     @Transactional
-    public void updateUser(Long userId, MultipartFile image, String nickname, String comment, Boolean emailMark, Boolean genderMark) {
+    public void updateUserWithImage(Long userId, MultipartFile image, String nickname, String comment, Boolean emailMark, Boolean genderMark) {
         User user = userQueryService.findById(userId);
-        String imageUrl = image == null ? user.getProfileImage() : s3Service.uploadImage("user/" + UUID.randomUUID() + ".png", image);
-        user.updateUserInfo(imageUrl, nickname, comment, emailMark, genderMark);
+        if(user.getProfileImage().startsWith(s3Properties.getEndpoint())) {
+            String key = user.getProfileImage().substring(s3Properties.getEndpoint().length());
+            s3Service.deleteImage(key);
+        }
+        String imageUrl = s3Service.uploadImage("user/" + UUID.randomUUID() + ".png", image);
+        user.updateUserInfo(nickname, comment, emailMark, genderMark);
+        user.updateProfileImage(imageUrl);
+        userQueryService.save(user);
+    }
+
+    @Transactional
+    public void updateUser(Long userId, String nickname, String comment, Boolean emailMark, Boolean genderMark) {
+        User user = userQueryService.findById(userId);
+        user.updateUserInfo(nickname, comment, emailMark, genderMark);
         userQueryService.save(user);
     }
 

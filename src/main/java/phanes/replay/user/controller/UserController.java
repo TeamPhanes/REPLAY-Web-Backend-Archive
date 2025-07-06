@@ -10,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import phanes.replay.common.dto.response.Page;
 import phanes.replay.user.dto.user.request.UserUpdateRq;
+import phanes.replay.user.dto.user.request.UserUpdateRqWithImage;
 import phanes.replay.user.dto.user.response.*;
 import phanes.replay.user.service.UserService;
 
@@ -37,8 +38,14 @@ public class UserController {
 
     @SecurityRequirement(name = "bearerAuth")
     @PatchMapping(value = "/me", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public void updateMeWithImage(@AuthenticationPrincipal Long userId, @ModelAttribute @Valid UserUpdateRqWithImage userUpdateRqWithImage) {
+        userService.updateUserWithImage(userId, userUpdateRqWithImage.getImage(), userUpdateRqWithImage.getNickname(), userUpdateRqWithImage.getComment(), Boolean.parseBoolean(userUpdateRqWithImage.getEmailMark()), Boolean.parseBoolean(userUpdateRqWithImage.getGenderMark()));
+    }
+
+    @SecurityRequirement(name = "bearerAuth")
+    @PatchMapping("/me")
     public void updateMe(@AuthenticationPrincipal Long userId, @ModelAttribute @Valid UserUpdateRq userUpdateRq) {
-        userService.updateUser(userId, userUpdateRq.getImage(), userUpdateRq.getNickname(), userUpdateRq.getComment(), Boolean.parseBoolean(userUpdateRq.getEmailMark()), Boolean.parseBoolean(userUpdateRq.getGenderMark()));
+        userService.updateUser(userId, userUpdateRq.getNickname(), userUpdateRq.getComment(), Boolean.parseBoolean(userUpdateRq.getEmailMark()), Boolean.parseBoolean(userUpdateRq.getGenderMark()));
     }
 
     @SecurityRequirement(name = "bearerAuth")

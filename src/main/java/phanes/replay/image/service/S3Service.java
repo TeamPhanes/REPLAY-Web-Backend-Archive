@@ -7,6 +7,7 @@ import phanes.replay.config.properties.S3Properties;
 import phanes.replay.exception.ImageUploadFailException;
 import software.amazon.awssdk.core.sync.RequestBody;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.model.DeleteObjectRequest;
 import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 
 import java.io.IOException;
@@ -32,5 +33,9 @@ public class S3Service {
             throw new ImageUploadFailException("image upload failed", e);
         }
         return String.format("%s/%s/%s", s3Properties.getEndpoint(), s3Properties.getBucket(), key);
+    }
+
+    public void deleteImage(String key) {
+        s3Client.deleteObject(DeleteObjectRequest.builder().bucket(s3Properties.getBucket()).key(key).build());
     }
 }
