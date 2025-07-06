@@ -13,5 +13,5 @@ public interface ThemeQueryMapper {
 
     List<ThemeQuery> findAllByKeywordAndCityAndStateAndGenre(Long userId, String sortBy, String keyword, String city, String state, String genre, Integer limit, Integer offset);
 
-    List<ThemeSearchQuery> findAllByKeywordAndCityAndState(String keyword, String city, String state);
+    List<ThemeSearchQuery> findAllByKeywordAndCityAndState(String keyword, String city, String state, Integer limit, Integer offset);
 }

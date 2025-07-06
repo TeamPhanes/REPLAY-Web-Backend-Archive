@@ -31,8 +31,8 @@ public class ThemeController {
     }
 
     @GetMapping("/search")
-    public List<ThemeSearchRs> getThemeSearchList(@RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state) {
-        return themeService.findAllByKeywordAndCityAndState(keyword, city, state);
+    public List<ThemeSearchRs> getThemeSearchList(@RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam(required = false) Integer limit, @RequestParam(required = false) Integer offset) {
+        return themeService.findAllByKeywordAndCityAndState(keyword, city, state, limit, offset);
     }
 
     @SecurityRequirement(name = "bearerAuth")
