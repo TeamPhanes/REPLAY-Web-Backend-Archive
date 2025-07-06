@@ -44,7 +44,7 @@ public class UserController {
 
     @SecurityRequirement(name = "bearerAuth")
     @PatchMapping(value = "/me", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public void updateMe(@AuthenticationPrincipal Long userId, @ModelAttribute @Valid UserUpdateRq userUpdateRq) {
+    public void updateMe(@AuthenticationPrincipal Long userId, @RequestBody @Valid UserUpdateRq userUpdateRq) {
         userService.updateUser(userId, userUpdateRq.getNickname(), userUpdateRq.getComment(), Boolean.parseBoolean(userUpdateRq.getEmailMark()), Boolean.parseBoolean(userUpdateRq.getGenderMark()));
     }
 
