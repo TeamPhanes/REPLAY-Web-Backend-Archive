@@ -75,7 +75,7 @@ public class ReviewService {
     public void updateThemeReviewWithImage(Long userId, Long reviewId, ReviewUpdateWithImageRq reviewUpdateWithImageRq) {
         Review review = reviewQueryService.findByIdAndUserId(reviewId, userId);
         if(review.getImage() != null && review.getImage().startsWith(s3Properties.getEndpoint())) {
-            String key = review.getImage().substring(s3Properties.getEndpoint().length());
+            String key = review.getImage().substring(String.format("%s/%s/", s3Properties.getEndpoint(), s3Properties.getBucket()).length());
             s3Service.deleteImage(key);
         }
         String uploadImage = s3Service.uploadImage("review/" + UUID.randomUUID() + ".png", reviewUpdateWithImageRq.getImage());
