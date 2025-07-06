@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import phanes.replay.common.dto.mapper.PageMapper;
 import phanes.replay.common.dto.response.Page;
+import phanes.replay.config.properties.S3Properties;
 import phanes.replay.image.service.S3Service;
 import phanes.replay.review.domain.Review;
 import phanes.replay.review.domain.ReviewLike;
@@ -37,6 +38,7 @@ public class ReviewService {
     private final ThemeQueryService themeQueryService;
     private final UserQueryService userQueryService;
     private final ReviewMapper reviewMapper;
+    private final S3Properties s3Properties;
     private final S3Service s3Service;
 
     public Page<List<ReviewRs>> findAllByThemeId(Long userId, Long themeId, Integer limit, Integer offset) {
@@ -69,9 +71,14 @@ public class ReviewService {
         reviewQueryService.save(review);
     }
 
+    @Transactional
     public void updateThemeReviewWithImage(Long userId, Long reviewId, ReviewUpdateWithImageRq reviewUpdateWithImageRq) {
         Review review = reviewQueryService.findByIdAndUserId(reviewId, userId);
-        String uploadImage = reviewUpdateWithImageRq.getImage() == null ? null : s3Service.uploadImage("review/" + UUID.randomUUID() + ".png", reviewUpdateWithImageRq.getImage());
+        if(review.getImage().startsWith(s3Properties.getEndpoint())) {
+            String key = review.getImage().substring(s3Properties.getEndpoint().length());
+            s3Service.deleteImage(key);
+        }
+        String uploadImage = s3Service.uploadImage("review/" + UUID.randomUUID() + ".png", reviewUpdateWithImageRq.getImage());
         review.updateReview(reviewUpdateWithImageRq.getRating(),
                 reviewUpdateWithImageRq.getHint(),
                 reviewUpdateWithImageRq.getNumberOfPlayer(),
@@ -84,6 +91,7 @@ public class ReviewService {
         reviewQueryService.save(review);
     }
 
+    @Transactional
     public void updateThemeReview(Long userId, Long reviewId, ReviewUpdateRq reviewUpdateRq) {
         Review review = reviewQueryService.findByIdAndUserId(reviewId, userId);
         review.updateReview(reviewUpdateRq.getRating(),
@@ -97,6 +105,7 @@ public class ReviewService {
         reviewQueryService.save(review);
     }
 
+    @Transactional
     public void deleteReview(Long userId, Long reviewId, Long themeId) {
         Review review = reviewQueryService.findByReviewIdAndThemeIdAndUserId(reviewId, themeId, userId);
         reviewQueryService.delete(review);
