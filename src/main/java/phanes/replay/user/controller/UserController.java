@@ -37,13 +37,13 @@ public class UserController {
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @PatchMapping(value = "/me", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    @PatchMapping(value = "/me", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public void updateMeWithImage(@AuthenticationPrincipal Long userId, @ModelAttribute @Valid UserUpdateRqWithImage userUpdateRqWithImage) {
         userService.updateUserWithImage(userId, userUpdateRqWithImage.getImage(), userUpdateRqWithImage.getNickname(), userUpdateRqWithImage.getComment(), Boolean.parseBoolean(userUpdateRqWithImage.getEmailMark()), Boolean.parseBoolean(userUpdateRqWithImage.getGenderMark()));
     }
 
     @SecurityRequirement(name = "bearerAuth")
-    @PatchMapping("/me")
+    @PatchMapping(value = "/me", consumes = MediaType.APPLICATION_JSON_VALUE)
     public void updateMe(@AuthenticationPrincipal Long userId, @ModelAttribute @Valid UserUpdateRq userUpdateRq) {
         userService.updateUser(userId, userUpdateRq.getNickname(), userUpdateRq.getComment(), Boolean.parseBoolean(userUpdateRq.getEmailMark()), Boolean.parseBoolean(userUpdateRq.getGenderMark()));
     }
