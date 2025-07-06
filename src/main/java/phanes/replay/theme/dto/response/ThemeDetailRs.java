@@ -14,4 +14,6 @@ public class ThemeDetailRs {
     private Long themeId;
     private String detailImage;
     private String story;
+    private Integer minPlayer;
+    private Integer maxPlayer;
 }

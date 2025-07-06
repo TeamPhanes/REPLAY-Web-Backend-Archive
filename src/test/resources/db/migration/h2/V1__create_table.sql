@@ -19,10 +19,10 @@ CREATE TABLE theme
     id       IDENTITY PRIMARY KEY,
     name     VARCHAR(20),
     image    VARCHAR(200),
-    city  VARCHAR(10),
-    state VARCHAR(10),
-    spot  VARCHAR(20),
-    cafe  VARCHAR(20),
+    city     VARCHAR(10),
+    state    VARCHAR(10),
+    spot     VARCHAR(20),
+    cafe     VARCHAR(20),
     address  VARCHAR(100),
     playtime INT,
     level    VARCHAR(10)
@@ -39,10 +39,12 @@ CREATE TABLE theme_like
 
 CREATE TABLE theme_content
 (
-    id       IDENTITY PRIMARY KEY,
-    theme_id BIGINT UNIQUE,
-    image    VARCHAR(200),
-    story    VARCHAR(255),
+    id         IDENTITY PRIMARY KEY,
+    theme_id   BIGINT UNIQUE,
+    image      VARCHAR(200),
+    story      VARCHAR(255),
+    min_player INT,
+    max_player INT,
     FOREIGN KEY (theme_id) REFERENCES theme (id)
 );
 
@@ -68,9 +70,9 @@ CREATE TABLE review
 
 CREATE TABLE review_like
 (
-    id               IDENTITY PRIMARY KEY,
-    review_id         BIGINT,
-    user_id          BIGINT,
+    id        IDENTITY PRIMARY KEY,
+    review_id BIGINT,
+    user_id   BIGINT,
     FOREIGN KEY (review_id) REFERENCES review (id),
     FOREIGN KEY (user_id) REFERENCES users (id)
 );
