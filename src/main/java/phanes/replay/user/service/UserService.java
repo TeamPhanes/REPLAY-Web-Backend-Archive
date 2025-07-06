@@ -76,7 +76,7 @@ public class UserService {
     @Transactional
     public void updateUserWithImage(Long userId, MultipartFile image, String nickname, String comment, Boolean emailMark, Boolean genderMark) {
         User user = userQueryService.findById(userId);
-        if(user.getProfileImage().startsWith(s3Properties.getEndpoint())) {
+        if(user.getProfileImage() != null && user.getProfileImage().startsWith(s3Properties.getEndpoint())) {
             String key = user.getProfileImage().substring(s3Properties.getEndpoint().length());
             s3Service.deleteImage(key);
         }
