@@ -137,6 +137,7 @@ public class ReviewService {
         return scores;
     }
 
+    @Transactional
     public void likeReview(Long userId, Long reviewId) {
         User user = userQueryService.findById(userId);
         Review review = reviewQueryService.findById(reviewId);
@@ -144,6 +145,7 @@ public class ReviewService {
         reviewLikeQueryService.save(reviewLike);
     }
 
+    @Transactional
     public void unlikeReview(Long userId, Long reviewId) {
         ReviewLike reviewLike = reviewLikeQueryService.findByReviewIdAndUserId(reviewId, userId);
         reviewLikeQueryService.delete(reviewLike);
