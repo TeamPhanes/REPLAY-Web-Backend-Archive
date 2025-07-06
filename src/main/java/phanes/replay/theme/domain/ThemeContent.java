@@ -12,8 +12,8 @@ public class ThemeContent {
     private Long id;
     @OneToOne(fetch = FetchType.LAZY)
     private Theme theme;
-    @Column
     private String story;
-    @Column
     private String image;
+    private Integer minPlayer;
+    private Integer maxPlayer;
 }
