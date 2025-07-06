@@ -19,10 +19,10 @@ CREATE TABLE IF NOT EXISTS theme
     id       BIGSERIAL PRIMARY KEY,
     name     VARCHAR(20),
     image    VARCHAR(200),
-    city  VARCHAR(10),
-    state VARCHAR(10),
-    spot  VARCHAR(20),
-    cafe  VARCHAR(20),
+    city     VARCHAR(10),
+    state    VARCHAR(10),
+    spot     VARCHAR(20),
+    cafe     VARCHAR(20),
     address  VARCHAR(100),
     playtime INT,
     level    VARCHAR(10)
@@ -38,10 +38,12 @@ CREATE TABLE IF NOT EXISTS theme_like
 
 CREATE TABLE IF NOT EXISTS theme_content
 (
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT UNIQUE REFERENCES theme (id),
-    image    VARCHAR(200),
-    story    VARCHAR(255)
+    id         BIGSERIAL PRIMARY KEY,
+    theme_id   BIGINT UNIQUE REFERENCES theme (id),
+    image      VARCHAR(200),
+    story      VARCHAR(255),
+    min_player INT,
+    max_player INT
 );
 
 CREATE TABLE IF NOT EXISTS review
@@ -65,9 +67,9 @@ CREATE TABLE IF NOT EXISTS review
 
 CREATE TABLE IF NOT EXISTS review_like
 (
-    id               BIGSERIAL PRIMARY KEY,
-    review_id         BIGINT REFERENCES review (id),
-    user_id          BIGINT REFERENCES users (id),
+    id        BIGSERIAL PRIMARY KEY,
+    review_id BIGINT REFERENCES review (id),
+    user_id   BIGINT REFERENCES users (id),
     CONSTRAINT uq_review_like UNIQUE (review_id, user_id)
 );
 
