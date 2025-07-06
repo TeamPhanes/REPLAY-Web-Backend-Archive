@@ -74,7 +74,7 @@ public class ReviewService {
     @Transactional
     public void updateThemeReviewWithImage(Long userId, Long reviewId, ReviewUpdateWithImageRq reviewUpdateWithImageRq) {
         Review review = reviewQueryService.findByIdAndUserId(reviewId, userId);
-        if(review.getImage().startsWith(s3Properties.getEndpoint())) {
+        if(review.getImage() != null && review.getImage().startsWith(s3Properties.getEndpoint())) {
             String key = review.getImage().substring(s3Properties.getEndpoint().length());
             s3Service.deleteImage(key);
         }
