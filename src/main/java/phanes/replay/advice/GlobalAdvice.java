@@ -39,6 +39,12 @@ public class GlobalAdvice {
         log.error("{} \t 쿼리 - userId: {}, hostId: {}", ex.getMessage(), ex.getUserId(), ex.getHostId());
     }
 
+    @ExceptionHandler(IllegalStateException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public void handleIllegalState(IllegalStateException ex) {
+        log.error("illegal state exception", ex);
+    }
+
     @ExceptionHandler(LikeNotFoundException.class)
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public void handleLikeNotFound(LikeNotFoundException ex) {
