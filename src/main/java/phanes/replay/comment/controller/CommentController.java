@@ -21,8 +21,9 @@ public class CommentController {
     private final CommentService commentService;
 
     @GetMapping
-    public List<CommentRs> getCommentList(@RequestParam Long gatheringId, @RequestParam int offset, @RequestParam int limit) {
-        PageRequest pageRequest = PageRequest.of(offset, limit, Sort.by(Sort.Direction.ASC, "createdAt"));
+    public List<CommentRs> getCommentList(@RequestParam Long gatheringId, @RequestParam String sortBy, @RequestParam int offset, @RequestParam int limit) {
+        Sort.Direction direction = sortBy.equals("create") ? Sort.Direction.ASC : Sort.Direction.DESC;
+        PageRequest pageRequest = PageRequest.of(offset, limit, Sort.by(direction, "createdAt"));
         return commentService.findAllByGatheringId(gatheringId, pageRequest);
     }
 
