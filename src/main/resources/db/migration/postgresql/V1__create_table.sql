@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS theme_content
     id         BIGSERIAL PRIMARY KEY,
     theme_id   BIGINT UNIQUE REFERENCES theme (id),
     image      VARCHAR(200),
-    story      VARCHAR(255),
+    story      TEXT,
     min_player INT,
     max_player INT
 );
