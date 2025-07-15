@@ -42,7 +42,7 @@ CREATE TABLE theme_content
     id         IDENTITY PRIMARY KEY,
     theme_id   BIGINT UNIQUE,
     image      VARCHAR(200),
-    story      VARCHAR(255),
+    story      TEXT,
     min_player INT,
     max_player INT,
     FOREIGN KEY (theme_id) REFERENCES theme (id)
