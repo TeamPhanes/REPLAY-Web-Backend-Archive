@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import phanes.replay.common.domain.CreateTimeEntity;
 import phanes.replay.gathering.domain.enums.Role;
 import phanes.replay.user.domain.User;
 
@@ -13,7 +14,7 @@ import phanes.replay.user.domain.User;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-public class GatheringMember {
+public class GatheringMember extends CreateTimeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

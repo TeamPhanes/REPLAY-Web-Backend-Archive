@@ -28,14 +28,6 @@ CREATE TABLE IF NOT EXISTS theme
     level    VARCHAR(10)
 );
 
-CREATE TABLE IF NOT EXISTS theme_like
-(
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT REFERENCES theme (id),
-    user_id  BIGINT REFERENCES users (id),
-    CONSTRAINT uq_theme_like UNIQUE (theme_id, user_id)
-);
-
 CREATE TABLE IF NOT EXISTS theme_content
 (
     id         BIGSERIAL PRIMARY KEY,
@@ -44,6 +36,24 @@ CREATE TABLE IF NOT EXISTS theme_content
     story      TEXT,
     min_player INT,
     max_player INT
+);
+
+CREATE TABLE IF NOT EXISTS theme_like
+(
+    id         BIGSERIAL PRIMARY KEY,
+    theme_id   BIGINT REFERENCES theme (id),
+    user_id    BIGINT REFERENCES users (id),
+    created_at TIMESTAMP,
+    CONSTRAINT uq_theme_like UNIQUE (theme_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS theme_visit
+(
+    id         BIGSERIAL PRIMARY KEY,
+    theme_id   BIGINT REFERENCES theme (id),
+    user_id    BIGINT REFERENCES users (id),
+    created_at TIMESTAMP,
+    CONSTRAINT uq_theme_visit UNIQUE (theme_id, user_id)
 );
 
 CREATE TABLE IF NOT EXISTS review
@@ -81,14 +91,6 @@ CREATE TABLE IF NOT EXISTS refresh_token
     token       VARCHAR(40)
 );
 
-CREATE TABLE IF NOT EXISTS theme_visit
-(
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT REFERENCES theme (id),
-    user_id  BIGINT REFERENCES users (id),
-    CONSTRAINT uq_theme_visit UNIQUE (theme_id, user_id)
-);
-
 CREATE TABLE IF NOT EXISTS genre
 (
     id       BIGSERIAL PRIMARY KEY,
@@ -116,6 +118,7 @@ CREATE TABLE IF NOT EXISTS gathering_member
     gathering_id BIGINT REFERENCES gathering (id),
     user_id      BIGINT REFERENCES users (id),
     role         VARCHAR(10),
+    created_at   TIMESTAMP,
     CONSTRAINT uq_gathering_member UNIQUE (gathering_id, user_id)
 );
 
@@ -145,5 +148,6 @@ CREATE TABLE IF NOT EXISTS gathering_like
     id           BIGSERIAL PRIMARY KEY,
     gathering_id BIGINT REFERENCES gathering (id),
     user_id      BIGINT REFERENCES users (id),
+    created_at   TIMESTAMP,
     CONSTRAINT uq_gathering_like UNIQUE (gathering_id, user_id)
 );
