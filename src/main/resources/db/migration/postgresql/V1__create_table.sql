@@ -14,6 +14,14 @@ CREATE TABLE IF NOT EXISTS users
     updated_at      TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS refresh_token
+(
+    id          BIGSERIAL PRIMARY KEY,
+    expire_date TIMESTAMP,
+    user_id     BIGINT REFERENCES users (id),
+    token       VARCHAR(40)
+);
+
 CREATE TABLE IF NOT EXISTS theme
 (
     id       BIGSERIAL PRIMARY KEY,
@@ -26,6 +34,13 @@ CREATE TABLE IF NOT EXISTS theme
     address  VARCHAR(100),
     playtime INT,
     level    VARCHAR(10)
+);
+
+CREATE TABLE IF NOT EXISTS genre
+(
+    id       BIGSERIAL PRIMARY KEY,
+    theme_id BIGINT REFERENCES theme (id),
+    name     VARCHAR(8)
 );
 
 CREATE TABLE IF NOT EXISTS theme_content
@@ -83,21 +98,6 @@ CREATE TABLE IF NOT EXISTS review_like
     CONSTRAINT uq_review_like UNIQUE (review_id, user_id)
 );
 
-CREATE TABLE IF NOT EXISTS refresh_token
-(
-    id          BIGSERIAL PRIMARY KEY,
-    expire_date TIMESTAMP,
-    user_id     BIGINT REFERENCES users (id),
-    token       VARCHAR(40)
-);
-
-CREATE TABLE IF NOT EXISTS genre
-(
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT REFERENCES theme (id),
-    name     VARCHAR(8)
-);
-
 CREATE TABLE IF NOT EXISTS gathering
 (
     id                 BIGSERIAL PRIMARY KEY,
@@ -112,6 +112,16 @@ CREATE TABLE IF NOT EXISTS gathering
     updated_at         TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS gathering_content
+(
+    id            BIGSERIAL PRIMARY KEY,
+    gathering_id  BIGINT REFERENCES gathering (id),
+    content       VARCHAR(255) DEFAULT '모임 소개글입니다',
+    price         BIGINT,
+    is_individual BOOLEAN,
+    image         VARCHAR(200)
+);
+
 CREATE TABLE IF NOT EXISTS gathering_member
 (
     id           BIGSERIAL PRIMARY KEY,
@@ -122,14 +132,13 @@ CREATE TABLE IF NOT EXISTS gathering_member
     CONSTRAINT uq_gathering_member UNIQUE (gathering_id, user_id)
 );
 
-CREATE TABLE IF NOT EXISTS gathering_content
+CREATE TABLE IF NOT EXISTS gathering_like
 (
-    id            BIGSERIAL PRIMARY KEY,
-    gathering_id  BIGINT REFERENCES gathering (id),
-    content       VARCHAR(255) DEFAULT '모임 소개글입니다',
-    price         BIGINT,
-    is_individual BOOLEAN,
-    image         VARCHAR(200)
+    id           BIGSERIAL PRIMARY KEY,
+    gathering_id BIGINT REFERENCES gathering (id),
+    user_id      BIGINT REFERENCES users (id),
+    created_at   TIMESTAMP,
+    CONSTRAINT uq_gathering_like UNIQUE (gathering_id, user_id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_comment
@@ -141,13 +150,4 @@ CREATE TABLE IF NOT EXISTS gathering_comment
     parent_id    BIGINT,
     created_at   TIMESTAMP,
     updated_at   TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS gathering_like
-(
-    id           BIGSERIAL PRIMARY KEY,
-    gathering_id BIGINT REFERENCES gathering (id),
-    user_id      BIGINT REFERENCES users (id),
-    created_at   TIMESTAMP,
-    CONSTRAINT uq_gathering_like UNIQUE (gathering_id, user_id)
 );
