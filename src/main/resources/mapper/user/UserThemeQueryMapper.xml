@@ -18,7 +18,7 @@
         FROM theme_visit_with_review_summary tvrs
                  LEFT JOIN review r ON tvrs.theme_id = r.theme_id and r.user_id = #{userId}
         WHERE tvrs.user_id = #{userId}
-        ORDER BY tvrs.theme_id
+        ORDER BY tvrs.created_at
         LIMIT #{limit}
         OFFSET #{offset}
     </select>
@@ -27,7 +27,7 @@
         SELECT *
         FROM theme_like_with_review_summary
         WHERE user_id = #{userId}
-        ORDER BY theme_id
+        ORDER BY created_at
         LIMIT #{limit}
         OFFSET #{offset}
     </select>

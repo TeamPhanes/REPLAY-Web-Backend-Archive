@@ -14,6 +14,15 @@ CREATE TABLE users
     updated_at      TIMESTAMP
 );
 
+CREATE TABLE refresh_token
+(
+    id          IDENTITY PRIMARY KEY,
+    expire_date TIMESTAMP,
+    user_id     BIGINT,
+    token       VARCHAR(40),
+    FOREIGN KEY (user_id) REFERENCES users (id)
+);
+
 CREATE TABLE theme
 (
     id       IDENTITY PRIMARY KEY,
@@ -28,13 +37,12 @@ CREATE TABLE theme
     level    VARCHAR(10)
 );
 
-CREATE TABLE theme_like
+CREATE TABLE genre
 (
     id       IDENTITY PRIMARY KEY,
+    name     VARCHAR(8),
     theme_id BIGINT,
-    user_id  BIGINT,
-    FOREIGN KEY (theme_id) REFERENCES theme (id),
-    FOREIGN KEY (user_id) REFERENCES users (id)
+    FOREIGN KEY (theme_id) REFERENCES theme (id)
 );
 
 CREATE TABLE theme_content
@@ -46,6 +54,26 @@ CREATE TABLE theme_content
     min_player INT,
     max_player INT,
     FOREIGN KEY (theme_id) REFERENCES theme (id)
+);
+
+CREATE TABLE theme_like
+(
+    id         IDENTITY PRIMARY KEY,
+    theme_id   BIGINT,
+    user_id    BIGINT,
+    created_at TIMESTAMP,
+    FOREIGN KEY (theme_id) REFERENCES theme (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
+);
+
+CREATE TABLE theme_visit
+(
+    id         IDENTITY PRIMARY KEY,
+    theme_id   BIGINT,
+    user_id    BIGINT,
+    created_at TIMESTAMP,
+    FOREIGN KEY (theme_id) REFERENCES theme (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE review
@@ -77,32 +105,6 @@ CREATE TABLE review_like
     FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
-CREATE TABLE refresh_token
-(
-    id          IDENTITY PRIMARY KEY,
-    expire_date TIMESTAMP,
-    user_id     BIGINT,
-    token       VARCHAR(40),
-    FOREIGN KEY (user_id) REFERENCES users (id)
-);
-
-CREATE TABLE theme_visit
-(
-    id       IDENTITY PRIMARY KEY,
-    theme_id BIGINT,
-    user_id  BIGINT,
-    FOREIGN KEY (theme_id) REFERENCES theme (id),
-    FOREIGN KEY (user_id) REFERENCES users (id)
-);
-
-CREATE TABLE genre
-(
-    id       IDENTITY PRIMARY KEY,
-    name     VARCHAR(8),
-    theme_id BIGINT,
-    FOREIGN KEY (theme_id) REFERENCES theme (id)
-);
-
 CREATE TABLE gathering
 (
     id                 IDENTITY PRIMARY KEY,
@@ -118,16 +120,6 @@ CREATE TABLE gathering
     FOREIGN KEY (theme_id) REFERENCES theme (id)
 );
 
-CREATE TABLE gathering_member
-(
-    id           IDENTITY PRIMARY KEY,
-    role         VARCHAR(10),
-    gathering_id BIGINT,
-    user_id      BIGINT,
-    FOREIGN KEY (gathering_id) REFERENCES gathering (id),
-    FOREIGN KEY (user_id) REFERENCES users (id)
-);
-
 CREATE TABLE gathering_content
 (
     id            IDENTITY PRIMARY KEY,
@@ -137,6 +129,27 @@ CREATE TABLE gathering_content
     is_individual BOOLEAN,
     image         VARCHAR(200),
     FOREIGN KEY (gathering_id) REFERENCES gathering (id)
+);
+
+CREATE TABLE gathering_member
+(
+    id           IDENTITY PRIMARY KEY,
+    role         VARCHAR(10),
+    gathering_id BIGINT,
+    user_id      BIGINT,
+    created_at   TIMESTAMP,
+    FOREIGN KEY (gathering_id) REFERENCES gathering (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
+);
+
+CREATE TABLE gathering_like
+(
+    id           IDENTITY PRIMARY KEY,
+    gathering_id BIGINT,
+    user_id      BIGINT,
+    created_at   TIMESTAMP,
+    FOREIGN KEY (gathering_id) REFERENCES gathering (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE gathering_comment
@@ -150,11 +163,4 @@ CREATE TABLE gathering_comment
     updated_at   TIMESTAMP,
     FOREIGN KEY (gathering_id) REFERENCES gathering (id),
     FOREIGN KEY (user_id) REFERENCES users (id)
-);
-
-CREATE TABLE gathering_like
-(
-    id           IDENTITY PRIMARY KEY,
-    gathering_id BIGINT,
-    user_id      BIGINT
 );

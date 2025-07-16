@@ -44,6 +44,7 @@ SELECT tv.user_id,
        twg.level,
        twg.playtime,
        twg.genres,
+       tv.created_at,
        COALESCE(rar.rating, 0)                                   AS rating,
        COALESCE(rc.review_count, 0)                              AS review_count,
        CASE WHEN tl.user_id IS NOT NULL THEN TRUE ELSE FALSE END AS is_liked
@@ -70,6 +71,7 @@ SELECT gm.user_id,
        g.date_time,
        g.capacity,
        g.registration_end,
+       gm.created_at,
        COALESCE(gmc.participant_count, 0) AS participant_count
 FROM gathering_member gm
          JOIN gathering g ON gm.gathering_id = g.id
@@ -92,6 +94,7 @@ SELECT gl.user_id,
        g.date_time,
        g.capacity,
        g.registration_end,
+       gl.created_at,
        COALESCE(pmc.participant_count, 0) AS participant_count
 FROM gathering_like gl
          JOIN gathering g ON gl.gathering_id = g.id
@@ -109,6 +112,7 @@ SELECT tl.user_id,
        twg.level,
        twg.genres,
        twg.playtime,
+       tl.created_at,
        COALESCE(rar.rating, 0)                                    AS rating,
        COALESCE(rc.review_count, 0)                               AS review_count,
        CASE WHEN tv.theme_id IS NOT NULL THEN TRUE ELSE FALSE END AS is_marked

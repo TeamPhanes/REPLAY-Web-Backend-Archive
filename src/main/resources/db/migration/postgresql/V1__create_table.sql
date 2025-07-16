@@ -14,6 +14,14 @@ CREATE TABLE IF NOT EXISTS users
     updated_at      TIMESTAMP
 );
 
+CREATE TABLE IF NOT EXISTS refresh_token
+(
+    id          BIGSERIAL PRIMARY KEY,
+    expire_date TIMESTAMP,
+    user_id     BIGINT REFERENCES users (id),
+    token       VARCHAR(40)
+);
+
 CREATE TABLE IF NOT EXISTS theme
 (
     id       BIGSERIAL PRIMARY KEY,
@@ -28,12 +36,11 @@ CREATE TABLE IF NOT EXISTS theme
     level    VARCHAR(10)
 );
 
-CREATE TABLE IF NOT EXISTS theme_like
+CREATE TABLE IF NOT EXISTS genre
 (
     id       BIGSERIAL PRIMARY KEY,
     theme_id BIGINT REFERENCES theme (id),
-    user_id  BIGINT REFERENCES users (id),
-    CONSTRAINT uq_theme_like UNIQUE (theme_id, user_id)
+    name     VARCHAR(8)
 );
 
 CREATE TABLE IF NOT EXISTS theme_content
@@ -44,6 +51,24 @@ CREATE TABLE IF NOT EXISTS theme_content
     story      TEXT,
     min_player INT,
     max_player INT
+);
+
+CREATE TABLE IF NOT EXISTS theme_like
+(
+    id         BIGSERIAL PRIMARY KEY,
+    theme_id   BIGINT REFERENCES theme (id),
+    user_id    BIGINT REFERENCES users (id),
+    created_at TIMESTAMP,
+    CONSTRAINT uq_theme_like UNIQUE (theme_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS theme_visit
+(
+    id         BIGSERIAL PRIMARY KEY,
+    theme_id   BIGINT REFERENCES theme (id),
+    user_id    BIGINT REFERENCES users (id),
+    created_at TIMESTAMP,
+    CONSTRAINT uq_theme_visit UNIQUE (theme_id, user_id)
 );
 
 CREATE TABLE IF NOT EXISTS review
@@ -73,29 +98,6 @@ CREATE TABLE IF NOT EXISTS review_like
     CONSTRAINT uq_review_like UNIQUE (review_id, user_id)
 );
 
-CREATE TABLE IF NOT EXISTS refresh_token
-(
-    id          BIGSERIAL PRIMARY KEY,
-    expire_date TIMESTAMP,
-    user_id     BIGINT REFERENCES users (id),
-    token       VARCHAR(40)
-);
-
-CREATE TABLE IF NOT EXISTS theme_visit
-(
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT REFERENCES theme (id),
-    user_id  BIGINT REFERENCES users (id),
-    CONSTRAINT uq_theme_visit UNIQUE (theme_id, user_id)
-);
-
-CREATE TABLE IF NOT EXISTS genre
-(
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT REFERENCES theme (id),
-    name     VARCHAR(8)
-);
-
 CREATE TABLE IF NOT EXISTS gathering
 (
     id                 BIGSERIAL PRIMARY KEY,
@@ -110,15 +112,6 @@ CREATE TABLE IF NOT EXISTS gathering
     updated_at         TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS gathering_member
-(
-    id           BIGSERIAL PRIMARY KEY,
-    gathering_id BIGINT REFERENCES gathering (id),
-    user_id      BIGINT REFERENCES users (id),
-    role         VARCHAR(10),
-    CONSTRAINT uq_gathering_member UNIQUE (gathering_id, user_id)
-);
-
 CREATE TABLE IF NOT EXISTS gathering_content
 (
     id            BIGSERIAL PRIMARY KEY,
@@ -127,6 +120,25 @@ CREATE TABLE IF NOT EXISTS gathering_content
     price         BIGINT,
     is_individual BOOLEAN,
     image         VARCHAR(200)
+);
+
+CREATE TABLE IF NOT EXISTS gathering_member
+(
+    id           BIGSERIAL PRIMARY KEY,
+    gathering_id BIGINT REFERENCES gathering (id),
+    user_id      BIGINT REFERENCES users (id),
+    role         VARCHAR(10),
+    created_at   TIMESTAMP,
+    CONSTRAINT uq_gathering_member UNIQUE (gathering_id, user_id)
+);
+
+CREATE TABLE IF NOT EXISTS gathering_like
+(
+    id           BIGSERIAL PRIMARY KEY,
+    gathering_id BIGINT REFERENCES gathering (id),
+    user_id      BIGINT REFERENCES users (id),
+    created_at   TIMESTAMP,
+    CONSTRAINT uq_gathering_like UNIQUE (gathering_id, user_id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_comment
@@ -138,12 +150,4 @@ CREATE TABLE IF NOT EXISTS gathering_comment
     parent_id    BIGINT,
     created_at   TIMESTAMP,
     updated_at   TIMESTAMP
-);
-
-CREATE TABLE IF NOT EXISTS gathering_like
-(
-    id           BIGSERIAL PRIMARY KEY,
-    gathering_id BIGINT REFERENCES gathering (id),
-    user_id      BIGINT REFERENCES users (id),
-    CONSTRAINT uq_gathering_like UNIQUE (gathering_id, user_id)
 );
