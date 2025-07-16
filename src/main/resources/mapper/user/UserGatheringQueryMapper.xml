@@ -7,6 +7,7 @@
         SELECT *
         FROM gathering_participant
         WHERE user_id = #{userId}
+        ORDER BY date_time DESC
         LIMIT #{limit}
         OFFSET #{offset}
     </select>
@@ -15,6 +16,7 @@
         SELECT *
         FROM gathering_like_with_participant
         WHERE user_id = #{userId}
+        ORDER BY date_time DESC
         LIMIT #{limit}
         OFFSET #{offset}
     </select>

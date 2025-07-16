@@ -36,7 +36,7 @@
                 ORDER BY date_time ASC
             </when>
             <when test="sortBy == 'participantCount'">
-                ORDER BY participant_count DESC
+                ORDER BY participant_count DESC, gltp.gathering_id
             </when>
             <otherwise>
                 ORDER BY date_time DESC

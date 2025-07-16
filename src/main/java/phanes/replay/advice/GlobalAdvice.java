@@ -1,6 +1,7 @@
 package phanes.replay.advice;
 
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -27,9 +28,9 @@ public class GlobalAdvice {
         log.error("unauthenticate exception", ex);
     }
 
-    @ExceptionHandler(IllegalArgumentException.class)
+    @ExceptionHandler(InvalidDataAccessApiUsageException.class)
     @ResponseStatus(HttpStatus.UNAUTHORIZED)
-    public void handleIllegalArgumentException(IllegalArgumentException ex) {
+    public void handleInvalidDataAccessApiUsageException(InvalidDataAccessApiUsageException ex) {
         log.error("illegal argument exception", ex);
     }
 

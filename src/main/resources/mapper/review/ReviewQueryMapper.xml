@@ -16,6 +16,7 @@
                  LEFT JOIN users u ON r.user_id = u.id
         WHERE r.theme_id = #{themeId}
         ORDER BY r.created_at DESC
-        LIMIT #{limit} OFFSET #{offset}
+        LIMIT #{limit}
+        OFFSET #{offset}
     </select>
 </mapper>

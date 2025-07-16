@@ -26,16 +26,16 @@
         </where>
         <choose>
             <when test="sortBy == 'rating'">
-                ORDER BY rating DESC
+                ORDER BY rating DESC, tlr.theme_id
             </when>
             <when test="sortBy == 'likes'">
-                ORDER BY like_count DESC
+                ORDER BY like_count DESC, tlr.theme_id
             </when>
             <when test="sortBy == 'reviews'">
-                ORDER BY review_count DESC
+                ORDER BY review_count DESC, tlr.theme_id
             </when>
             <otherwise>
-                ORDER BY rating DESC
+                ORDER BY rating DESC, tlr.theme_id
             </otherwise>
         </choose>
         LIMIT #{limit}
@@ -66,6 +66,7 @@
             <if test="state != null">AND city = #{state}</if>
             <if test="keyword != null">AND t.name LIKE CONCAT('%', #{keyword}, '%')</if>
         </where>
+        ORDER BY t.id
         LIMIT #{limit}
         OFFSET #{offset}
     </select>
