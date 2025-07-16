@@ -57,24 +57,28 @@ public class UserController {
     @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me/theme")
     public Page<List<UserVisitThemeRs>> myVisitTheme(@AuthenticationPrincipal Long userId, @RequestParam("limit") Integer limit, @RequestParam("offset") Integer offset) {
+        offset = offset * limit;
         return userService.findVisitThemeListById(userId, limit, offset);
     }
 
     @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me/gathering")
     public Page<List<UserParticipatingGatheringRs>> myParticipatingGathering(@AuthenticationPrincipal Long userId, @RequestParam("limit") Integer limit, @RequestParam("offset") Integer offset) {
+        offset = offset * limit;
         return userService.findParticipatingGatheringListById(userId, limit, offset);
     }
 
     @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me/gathering/like")
     public Page<List<UserLikeGatheringRs>> myLikeGathering(@AuthenticationPrincipal Long userId, @RequestParam("limit") Integer limit, @RequestParam("offset") Integer offset) {
+        offset = offset * limit;
         return userService.findLikeGatheringListById(userId, limit, offset);
     }
 
     @SecurityRequirement(name = "bearerAuth")
     @GetMapping("/me/theme/like")
     public Page<List<UserLikeThemeRs>> myLikeTheme(@AuthenticationPrincipal Long userId, @RequestParam("limit") Integer limit, @RequestParam("offset") Integer offset) {
+        offset = offset * limit;
         return userService.findLikeThemeListById(userId, limit, offset);
     }
 

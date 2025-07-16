@@ -27,6 +27,7 @@ public class ReviewController {
     @GetMapping
     public Page<List<ReviewRs>> getReviewList(@AuthenticationPrincipal Long userId, @RequestParam Long themeId, @RequestParam Integer limit, @RequestParam Integer offset) {
         userId = userId == null ? 0L : userId;
+        offset = offset * limit;
         return reviewService.findAllByThemeId(userId, themeId, limit, offset);
     }
 
