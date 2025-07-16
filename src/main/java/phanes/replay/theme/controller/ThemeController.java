@@ -22,6 +22,7 @@ public class ThemeController {
     @GetMapping
     public Page<List<ThemeRs>> getThemeList(@AuthenticationPrincipal Long userId, @RequestParam(defaultValue = "likes") String sortBy, @RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam(required = false) String genre, @RequestParam Integer limit, @RequestParam Integer offset) {
         userId = userId == null ? 0 : userId;
+        offset = offset * limit;
         return themeService.findAllByKeywordAndCityAndStateAndGenre(userId, sortBy, keyword, city, state, genre, limit, offset);
     }
 
@@ -32,6 +33,7 @@ public class ThemeController {
 
     @GetMapping("/search")
     public List<ThemeSearchRs> getThemeSearchList(@RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam Integer limit, @RequestParam Integer offset) {
+        offset = offset * limit;
         return themeService.findAllByKeywordAndCityAndState(keyword, city, state, limit, offset);
     }
 
