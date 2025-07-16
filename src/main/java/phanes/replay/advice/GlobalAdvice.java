@@ -27,6 +27,12 @@ public class GlobalAdvice {
         log.error("unauthenticate exception", ex);
     }
 
+    @ExceptionHandler(IllegalArgumentException.class)
+    @ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public void handleIllegalArgumentException(IllegalArgumentException ex) {
+        log.error("illegal argument exception", ex);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
     public void handleUnExpectedError(MethodArgumentNotValidException ex) {
