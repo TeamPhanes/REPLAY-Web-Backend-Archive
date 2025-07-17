@@ -31,9 +31,9 @@ public class ThemeService {
     private final ThemeQueryMapper themeQueryMapper;
     private final ThemeMapper themeMapper;
 
-    public Page<List<ThemeRs>> findAllByKeywordAndCityAndStateAndGenre(Long userId, String sortBy, String keyword, String city, String state, String genre, Integer limit, Integer offset) {
-        Long totalCount = themeQueryMapper.countByKeywordAndAddress(keyword, city, state, genre);
-        List<ThemeRs> data = themeQueryMapper.findAllByKeywordAndCityAndStateAndGenre(userId, sortBy, keyword, city, state, genre, limit, offset)
+    public Page<List<ThemeRs>> findAllByKeywordAndCityAndStateAndGenre(Long userId, String sortBy, String keyword, String city, String state, String genre, String spot, Integer limit, Integer offset) {
+        Long totalCount = themeQueryMapper.countByKeywordAndAddress(keyword, city, state, genre, spot);
+        List<ThemeRs> data = themeQueryMapper.findAllByKeywordAndCityAndStateAndGenre(userId, sortBy, keyword, city, state, genre, spot, limit, offset)
                 .stream()
                 .map(themeMapper::toThemeRs)
                 .toList();

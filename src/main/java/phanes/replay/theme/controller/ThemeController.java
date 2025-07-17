@@ -20,10 +20,10 @@ public class ThemeController {
     private final ThemeService themeService;
 
     @GetMapping
-    public Page<List<ThemeRs>> getThemeList(@AuthenticationPrincipal Long userId, @RequestParam(defaultValue = "likes") String sortBy, @RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam(required = false) String genre, @RequestParam Integer limit, @RequestParam Integer offset) {
+    public Page<List<ThemeRs>> getThemeList(@AuthenticationPrincipal Long userId, @RequestParam(defaultValue = "likes") String sortBy, @RequestParam(required = false) String keyword, @RequestParam(required = false) String city, @RequestParam(required = false) String state, @RequestParam(required = false) String genre, @RequestParam(required = false) String spot, @RequestParam Integer limit, @RequestParam Integer offset) {
         userId = userId == null ? 0 : userId;
         offset = offset * limit;
-        return themeService.findAllByKeywordAndCityAndStateAndGenre(userId, sortBy, keyword, city, state, genre, limit, offset);
+        return themeService.findAllByKeywordAndCityAndStateAndGenre(userId, sortBy, keyword, city, state, genre, spot, limit, offset);
     }
 
     @GetMapping("/{themeId}")
