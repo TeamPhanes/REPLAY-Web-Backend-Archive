@@ -1,6 +1,6 @@
 CREATE TABLE IF NOT EXISTS users
 (
-    id              BIGSERIAL PRIMARY KEY,
+    id              BIGINT AUTO_INCREMENT PRIMARY KEY,
     nickname        VARCHAR(32) UNIQUE,
     email           VARCHAR(50),
     gender          VARCHAR(2),
@@ -8,23 +8,24 @@ CREATE TABLE IF NOT EXISTS users
     profile_comment VARCHAR(255),
     social_id       VARCHAR(100),
     social_type     VARCHAR(10),
-    email_mark      BOOLEAN,
-    gender_mark     BOOLEAN,
-    created_at      TIMESTAMP,
-    updated_at      TIMESTAMP
+    email_mark      TINYINT(1),
+    gender_mark     TINYINT(1),
+    created_at      DATETIME,
+    updated_at      DATETIME
 );
 
 CREATE TABLE IF NOT EXISTS refresh_token
 (
-    id          BIGSERIAL PRIMARY KEY,
-    expire_date TIMESTAMP,
-    user_id     BIGINT REFERENCES users (id),
-    token       VARCHAR(40)
+    id          BIGINT AUTO_INCREMENT PRIMARY KEY,
+    expire_date DATETIME,
+    user_id     BIGINT,
+    token       VARCHAR(40),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS theme
 (
-    id       BIGSERIAL PRIMARY KEY,
+    id       BIGINT AUTO_INCREMENT PRIMARY KEY,
     name     VARCHAR(20),
     image    VARCHAR(200),
     state    VARCHAR(10),
@@ -38,116 +39,134 @@ CREATE TABLE IF NOT EXISTS theme
 
 CREATE TABLE IF NOT EXISTS genre
 (
-    id       BIGSERIAL PRIMARY KEY,
-    theme_id BIGINT REFERENCES theme (id),
-    name     VARCHAR(8)
+    id       BIGINT AUTO_INCREMENT PRIMARY KEY,
+    theme_id BIGINT,
+    name     VARCHAR(8),
+    FOREIGN KEY (theme_id) REFERENCES theme (id)
 );
 
 CREATE TABLE IF NOT EXISTS theme_content
 (
-    id         BIGSERIAL PRIMARY KEY,
-    theme_id   BIGINT UNIQUE REFERENCES theme (id),
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    theme_id   BIGINT UNIQUE,
     image      VARCHAR(200),
     story      TEXT,
     min_player INT,
-    max_player INT
+    max_player INT,
+    FOREIGN KEY (theme_id) REFERENCES theme (id)
 );
 
 CREATE TABLE IF NOT EXISTS theme_like
 (
-    id         BIGSERIAL PRIMARY KEY,
-    theme_id   BIGINT REFERENCES theme (id),
-    user_id    BIGINT REFERENCES users (id),
-    created_at TIMESTAMP,
-    CONSTRAINT uq_theme_like UNIQUE (theme_id, user_id)
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    theme_id   BIGINT,
+    user_id    BIGINT,
+    created_at DATETIME,
+    UNIQUE (theme_id, user_id),
+    FOREIGN KEY (theme_id) REFERENCES theme (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS theme_visit
 (
-    id         BIGSERIAL PRIMARY KEY,
-    theme_id   BIGINT REFERENCES theme (id),
-    user_id    BIGINT REFERENCES users (id),
-    created_at TIMESTAMP,
-    CONSTRAINT uq_theme_visit UNIQUE (theme_id, user_id)
+    id         BIGINT AUTO_INCREMENT PRIMARY KEY,
+    theme_id   BIGINT,
+    user_id    BIGINT,
+    created_at DATETIME,
+    UNIQUE (theme_id, user_id),
+    FOREIGN KEY (theme_id) REFERENCES theme (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS review
 (
-    id               BIGSERIAL PRIMARY KEY,
-    theme_id         BIGINT REFERENCES theme (id),
-    user_id          BIGINT REFERENCES users (id),
+    id               BIGINT AUTO_INCREMENT PRIMARY KEY,
+    theme_id         BIGINT,
+    user_id          BIGINT,
     content          VARCHAR(255),
     image            VARCHAR(255),
-    score            double precision,
+    score            DOUBLE,
     number_of_player INT,
     hint             INT,
-    success          BOOLEAN,
+    success          TINYINT(1),
     level_review     VARCHAR(6),
     story_review     VARCHAR(6),
     theme_review     VARCHAR(6),
-    created_at       TIMESTAMP,
-    updated_at       TIMESTAMP,
-    CONSTRAINT uq_review UNIQUE (theme_id, user_id)
+    created_at       DATETIME,
+    updated_at       DATETIME,
+    UNIQUE (theme_id, user_id),
+    FOREIGN KEY (theme_id) REFERENCES theme (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS review_like
 (
-    id        BIGSERIAL PRIMARY KEY,
-    review_id BIGINT REFERENCES review (id),
-    user_id   BIGINT REFERENCES users (id),
-    CONSTRAINT uq_review_like UNIQUE (review_id, user_id)
+    id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+    review_id BIGINT,
+    user_id   BIGINT,
+    UNIQUE (review_id, user_id),
+    FOREIGN KEY (review_id) REFERENCES review (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering
 (
-    id                 BIGSERIAL PRIMARY KEY,
-    theme_id           BIGINT REFERENCES theme (id),
+    id                 BIGINT AUTO_INCREMENT PRIMARY KEY,
+    theme_id           BIGINT,
     name               VARCHAR(20) NOT NULL,
     capacity           INT         NOT NULL,
-    date_time          TIMESTAMP   NOT NULL,
+    date_time          DATETIME    NOT NULL,
     image              VARCHAR(200),
-    registration_start TIMESTAMP   NOT NULL,
-    registration_end   TIMESTAMP   NOT NULL,
-    created_at         TIMESTAMP,
-    updated_at         TIMESTAMP
+    registration_start DATETIME    NOT NULL,
+    registration_end   DATETIME    NOT NULL,
+    created_at         DATETIME,
+    updated_at         DATETIME,
+    FOREIGN KEY (theme_id) REFERENCES theme (id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_content
 (
-    id            BIGSERIAL PRIMARY KEY,
-    gathering_id  BIGINT REFERENCES gathering (id),
+    id            BIGINT AUTO_INCREMENT PRIMARY KEY,
+    gathering_id  BIGINT,
     content       TEXT DEFAULT '모임 소개글입니다',
     price         BIGINT,
-    is_individual BOOLEAN,
-    image         VARCHAR(200)
+    is_individual TINYINT(1),
+    image         VARCHAR(200),
+    FOREIGN KEY (gathering_id) REFERENCES gathering (id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_member
 (
-    id           BIGSERIAL PRIMARY KEY,
-    gathering_id BIGINT REFERENCES gathering (id),
-    user_id      BIGINT REFERENCES users (id),
+    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+    gathering_id BIGINT,
+    user_id      BIGINT,
     role         VARCHAR(10),
-    created_at   TIMESTAMP,
-    CONSTRAINT uq_gathering_member UNIQUE (gathering_id, user_id)
+    created_at   DATETIME,
+    UNIQUE (gathering_id, user_id),
+    FOREIGN KEY (gathering_id) REFERENCES gathering (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_like
 (
-    id           BIGSERIAL PRIMARY KEY,
-    gathering_id BIGINT REFERENCES gathering (id),
-    user_id      BIGINT REFERENCES users (id),
-    created_at   TIMESTAMP,
-    CONSTRAINT uq_gathering_like UNIQUE (gathering_id, user_id)
+    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+    gathering_id BIGINT,
+    user_id      BIGINT,
+    created_at   DATETIME,
+    UNIQUE (gathering_id, user_id),
+    FOREIGN KEY (gathering_id) REFERENCES gathering (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
 
 CREATE TABLE IF NOT EXISTS gathering_comment
 (
-    id           BIGSERIAL PRIMARY KEY,
-    gathering_id BIGINT REFERENCES gathering (id),
-    user_id      BIGINT REFERENCES users (id),
+    id           BIGINT AUTO_INCREMENT PRIMARY KEY,
+    gathering_id BIGINT,
+    user_id      BIGINT,
     content      VARCHAR(255),
     parent_id    BIGINT,
-    created_at   TIMESTAMP,
-    updated_at   TIMESTAMP
+    created_at   DATETIME,
+    updated_at   DATETIME,
+    FOREIGN KEY (gathering_id) REFERENCES gathering (id),
+    FOREIGN KEY (user_id) REFERENCES users (id)
 );
